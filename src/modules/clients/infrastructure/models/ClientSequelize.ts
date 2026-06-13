@@ -13,14 +13,11 @@ class ClientSequelize extends Model<
 > {
   declare id: CreationOptional<number>;
   declare nombre: string;
-  declare primer_apellido: string;
-  declare segundo_apellido: CreationOptional<string | null>;
-  declare email: string;
+  declare primerApellido: string;
   declare telefono: string;
-  declare direccion_entrega: CreationOptional<string | null>;
-  declare provincia: CreationOptional<string | null>;
-  declare creado_en: CreationOptional<Date>;
-  declare usuario_id: CreationOptional<number | null>;
+  declare direccionEntrega: string;
+  declare createdAt: CreationOptional<Date>;
+  declare usuarioId: CreationOptional<number>;
 }
 
 ClientSequelize.init(
@@ -30,42 +27,42 @@ ClientSequelize.init(
       primaryKey: true,
       autoIncrement: true,
     },
+
     nombre: {
       type: DataTypes.STRING(100),
       allowNull: false,
+      unique: false,
     },
-    primer_apellido: {
+
+    primerApellido: {
       type: DataTypes.STRING(100),
       allowNull: false,
+      unique: false,
+      field: "primer_apellido",
     },
-    segundo_apellido: {
-      type: DataTypes.STRING(100),
-      allowNull: true,
-    },
-    email: {
-      type: DataTypes.STRING(150),
-      allowNull: false,
-      unique: true,
-    },
+
     telefono: {
       type: DataTypes.STRING(20),
-      allowNull: false,
+      allowNull: true,
     },
-    direccion_entrega: {
+
+    direccionEntrega: {
       type: DataTypes.TEXT,
-      allowNull: true,
+      allowNull: false,
+      field: "direccion_entrega",
     },
-    provincia: {
-      type: DataTypes.STRING(30),
-      allowNull: true,
-    },
-    creado_en: {
+
+    createdAt: {
       type: DataTypes.DATE,
+      allowNull: false,
       defaultValue: DataTypes.NOW,
+      field: "creado_en",
     },
-    usuario_id: {
+
+    usuarioId: {
       type: DataTypes.INTEGER,
       allowNull: true,
+      field: "usuario_id",
       references: {
         model: "usuarios",
         key: "id",

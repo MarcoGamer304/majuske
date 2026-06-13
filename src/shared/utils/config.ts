@@ -1,4 +1,4 @@
-import { BaseConfig } from "../../modules/auth/domain/abstract/BaseConfig.js";
+import { BaseConfig } from "../../abstract/BaseConfig.js";
 import dotenv from "dotenv";
 
 dotenv.config();

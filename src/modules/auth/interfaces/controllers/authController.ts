@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { BaseController } from "../../domain/abstract/BaseController.js";
+import { BaseController } from "../../../../abstract/BaseController.js";
 import { UseCasesController } from "./useCaseController.js";
 import { AuthSequelizeRepository } from "../../infrastructure/adapters/AuthSequelizeRepository.js";
 import { JwtTokenProvider } from "../../infrastructure/adapters/JwtTokenProvider.js";

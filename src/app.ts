@@ -12,7 +12,6 @@ import router from "./router/router.js";
 
 const app = express();
 
-
 app.use(helmet());
 app.use(cors({ origin: config.server.corsOrigin, credentials: true }));
 app.use(bodyParser.json());

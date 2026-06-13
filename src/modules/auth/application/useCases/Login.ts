@@ -1,4 +1,3 @@
-import type { User } from "../../domain/model/User.js";
 import type { IAuthRepository } from "../../domain/ports/IAuthRepository.js";
 import type { TLogin } from "../../domain/types/TLogin.js";
 import type { JwtTokenProvider } from "../../infrastructure/adapters/JwtTokenProvider.js";
